@@ -1,0 +1,742 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-gradient: radial-gradient(circle at top, #fdf2ff 0%, #f4f7ff 40%, #ecfdf5 100%);
+  --primary: #7b6cff;
+  --primary-soft: rgba(123, 108, 255, 0.12);
+  --accent: #f97373;
+  --accent-soft: rgba(248, 113, 113, 0.12);
+  --green: #16a34a;
+  --green-soft: rgba(22, 163, 74, 0.12);
+  --text-main: #0f172a;
+  --text-soft: #6b7280;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --shadow-soft: 0 20px 55px rgba(15, 23, 42, 0.16);
+  --radius-xl: 26px;
+  --radius-lg: 18px;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Noto Sans TC", sans-serif;
+  color: var(--text-main);
+  background: #e5e7eb;
+  min-height: 100vh;
+}
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-gradient);
+  z-index: -2;
+}
+
+.app-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 18px 28px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: conic-gradient(from 180deg, #f97373, #fb923c, #facc15,
+    #22c55e, #38bdf8, #8b5cf6, #f97373);
+  position: relative;
+  box-shadow: 0 14px 30px rgba(148, 163, 184, 0.7);
+  overflow: hidden;
+}
+
+.brand-logo::after {
+  content: "✨";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.tagline {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 10px 28px rgba(148, 163, 184, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.tag-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.26);
+}
+
+/* Layout */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 1.1fr);
+  gap: 18px;
+  /* ⭐ 修正：讓左、中面板等高，但右面板維持內容高度 ⭐ */
+  align-items: flex-start;
+  
+  /* 定義 Grid Area */
+  grid-template-areas:
+    "left-top middle-top right"
+    "left-bottom middle-bottom right";
+  
+  /* 讓中間面板在垂直方向可以堆疊兩行 */
+  grid-template-rows: auto auto; 
+}
+
+/* ⭐ 新增：將面板對應到 Grid Areas ⭐ */
+/* 核心面板定位 */
+.panel-left {
+  grid-area: left-top;
+  /* 讓 left panel 跨兩行 */
+  grid-row: left-top / left-bottom;
+  align-self: stretch; 
+}
+.panel-middle {
+  grid-area: middle-top;
+  align-self: stretch; 
+}
+#foodAgentOutput {
+  grid-area: middle-bottom;
+  align-self: stretch;
+}
+.panel-right {
+  grid-area: right;
+  /* 讓 right panel 跨兩行 */
+  grid-row: right;
+  align-self: flex-start; /* 讓右邊貼合內容高度 */
+}
+
+
+.panel {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  padding: 16px 16px 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 左：教練卡 */
+
+.coach-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* 確保 coach-card 的內容撐滿 panel-left */
+  height: 100%;
+}
+
+.coach-avatar-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.coach-avatar-img {
+  width: 100%;
+  border-radius: 24px;
+  display: block;
+  box-shadow: 0 18px 40px rgba(148, 163, 184, 0.85);
+}
+
+.avatar-glow {
+  position: absolute;
+  inset: 10% 5%;
+  border-radius: 24px;
+  background: radial-gradient(circle at 10% 0%, rgba(244, 114, 182, 0.5), transparent),
+    radial-gradient(circle at 90% 100%, rgba(129, 140, 248, 0.5), transparent);
+  mix-blend-mode: screen;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.coach-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.coach-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.coach-name {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.coach-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(244, 114, 182, 0.1);
+  color: #be185d;
+}
+
+.coach-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.coach-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-pill {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(248, 250, 252, 0.96);
+  border: 1px solid rgba(209, 213, 219, 0.9);
+}
+
+.coach-note {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+/* Buttons */
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 7px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, filter 0.12s ease-out;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, #7b6cff, #f97373);
+  color: white;
+  box-shadow: 0 16px 32px rgba(79, 70, 229, 0.55);
+}
+
+.btn-primary.big {
+  padding: 9px 18px;
+  align-self: flex-start;
+}
+
+.btn-primary.full {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.btn-secondary {
+  background: rgba(248, 250, 252, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.9);
+  color: var(--text-soft);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px dashed rgba(148, 163, 184, 0.7);
+  color: var(--text-soft);
+}
+
+.btn-ghost:hover,
+.btn-secondary:hover {
+  filter: brightness(1.03);
+}
+
+.btn-icon {
+  font-size: 14px;
+}
+
+/* Panel header */
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+
+.panel-header h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.panel-header p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.badge-soft {
+  align-self: flex-start;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: rgba(129, 140, 248, 0.12);
+  color: #4f46e5;
+}
+
+.badge-soft.green {
+  background: rgba(22, 163, 74, 0.1);
+  color: #15803d;
+}
+
+/* 中：Chat */
+
+.chat-window {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(239, 246, 255, 0.96));
+  border: 1px solid rgba(191, 219, 254, 0.9);
+  padding: 10px 10px 8px;
+  /* 聊天視窗高度 */
+  max-height: 400px; 
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.chat-msg {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.chat-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ff;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.chat-avatar.user {
+  background: #fee2e2;
+}
+
+.chat-bubble {
+  border-radius: 18px;
+  padding: 6px 9px;
+  font-size: 13px;
+  max-width: 100%;
+}
+
+.chat-msg-fairy .chat-bubble {
+  background: rgba(224, 231, 255, 0.95);
+}
+
+.chat-msg-user {
+  flex-direction: row-reverse;
+}
+
+.chat-msg-user .chat-bubble {
+  background: rgba(254, 242, 242, 0.98);
+}
+
+.chat-msg-user .chat-avatar {
+  margin-left: 2px;
+}
+
+.chat-name {
+  font-size: 11px;
+  color: #4b5563;
+  margin-bottom: 2px;
+}
+
+.chat-text {
+  /* 讓 JS 用 <br> 處理換行 */
+}
+
+.chat-input-area {
+  margin-top: 6px;
+  display: flex;
+  gap: 6px;
+}
+
+.chat-input-area input[type="text"] {
+  flex-grow: 1;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.8);
+  padding: 7px 12px;
+  font: inherit;
+  outline: none;
+  background: rgba(248, 250, 252, 0.96);
+}
+
+.chat-input-area input[type="text"]:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.4);
+  background: white;
+}
+
+/* 165 反詐騙資訊列表樣式 */
+.anti-fraud-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+}
+
+.anti-fraud-list li {
+  font-size: 13px;
+  margin-bottom: 4px;
+  padding-left: 18px;
+  position: relative;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.anti-fraud-list li::before {
+  content: "🚨";
+  position: absolute;
+  left: 0;
+  font-size: 11px;
+}
+
+
+/* 右：Finance */
+
+.finance-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 10px;
+}
+
+.finance-inputs {
+  padding: 8px 10px;
+  border-radius: var(--radius-lg);
+  background: rgba(248, 250, 252, 0.98);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  font-size: 13px;
+}
+
+.input-group {
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.input-group label {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+/* Range Slider 樣式 */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px; /* 軌道高度 */
+  background: #e2e8f0;
+  border-radius: 3px;
+  margin: 8px 0 0; /* 調整上邊距 */
+  cursor: pointer;
+}
+
+/* 拖曳鈕（Thumb）的樣式 */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--green); /* 使用綠色作為主色調 */
+  border: 2px solid white;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
+  transition: background 0.15s ease-in-out;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid white;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
+}
+
+/* 顯示當前數值的區塊樣式 */
+.input-display {
+  text-align: right;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--green);
+  margin-top: -6px; /* 向上微調 */
+}
+
+.input-display span {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+
+.finance-note {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.finance-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.summary-card {
+  border-radius: 14px;
+  background: rgba(248, 250, 252, 0.98);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.summary-card.highlight {
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.08), rgba(22, 163, 74, 0.02));
+  border-color: rgba(22, 163, 74, 0.6);
+}
+
+.summary-label {
+  color: var(--text-soft);
+  margin-bottom: 4px;
+}
+
+.summary-value {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.summary-value.gain {
+  color: #16a34a;
+}
+
+.summary-tag {
+  font-size: 11px;
+  color: #166534;
+}
+
+.chart-wrapper {
+  border-radius: 16px;
+  background: white;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  padding: 8px;
+  /* 圖表高度 */
+  height: 280px; 
+}
+
+.chart-wrapper canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.chart-legend {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.legend-dot.principal {
+  background: #9ca3af;
+}
+
+.legend-dot.total {
+  background: #16a34a;
+}
+
+.ref-image-box {
+  margin-top: 6px;
+  border-radius: 14px;
+  background: rgba(248, 250, 252, 0.96);
+  border: 1px dashed rgba(209, 213, 219, 0.9);
+  padding: 6px;
+}
+
+.ref-caption {
+  font-size: 11px;
+  color: var(--text-soft);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ref-image {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Footer */
+
+.footer {
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--text-soft);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* RWD */
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    /* 修正 RWD 模式下的 Grid Areas 命名，以確保新舊區塊正確堆疊 */
+    grid-template-areas:
+      "left-top middle-top"
+      "left-bottom middle-bottom"
+      "right right";
+    align-items: stretch;
+  }
+  
+  /* ⭐ RWD 修正：確保所有新舊元件都指定 grid-area ⭐ */
+  .panel-left {
+    grid-area: left-top; 
+    grid-row: left-top / left-bottom; /* 讓左邊跨兩行 */
+    align-self: stretch;
+  }
+  .panel-middle {
+    grid-area: middle-top;
+    align-self: stretch;
+  }
+  #foodAgentOutput {
+    grid-area: middle-bottom;
+    align-self: stretch;
+  }
+  .panel-right {
+    grid-area: right;
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    /* 修正手機版 Grid Areas 命名 */
+    grid-template-areas:
+      "middle-top"
+      "middle-bottom"
+      "left-top"
+      "right";
+  }
+  /* 清除 grid-area 命名避免混亂 */
+  .panel-left {
+     grid-area: left-top; 
+     grid-row: auto;
+  }
+  
+  .finance-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summary-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 16px 12px 22px;
+  }
+  .panel {
+    padding: 14px 12px 12px;
+  }
+  /* 在小螢幕上調整 chat input 佈局 */
+  .chat-input-area {
+    flex-wrap: wrap;
+  }
+  .chat-input-area input[type="text"] {
+    order: 1; /* 輸入框放第一行 */
+    width: 100%;
+    margin-bottom: 6px;
+  }
+  .btn-secondary {
+    order: 3;
+  }
+  .btn-ghost {
+    order: 4;
+  }
+  .btn-primary {
+    order: 2; /* 主要按鈕放中間 */
+    flex-grow: 1;
+  }
+}

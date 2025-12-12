@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>彩虹仙子 · 樂活福利互動平台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css?v=3.0.0" />
+</head>
+<body>
+  <div class="page-bg"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo"></div>
+        <div class="brand-text">
+          <div class="brand-title">彩虹仙子 Rainbow Fairy</div>
+          <div class="brand-sub">銀髮族樂活福利 · 心理 × 財務雙軌陪伴</div>
+        </div>
+      </div>
+      <div class="tagline">
+        <div class="tag-dot"></div>
+        <span>AI 智能教練在線 · 一起把關係與財務都照顧好</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel-left">
+        <div class="coach-card">
+          <div class="coach-avatar-wrap">
+            <img src="satir_coach_avatar.png" alt="彩虹仙子 Rainbow Fairy" class="coach-avatar-img" />
+            <div class="avatar-glow"></div>
+          </div>
+          <div class="coach-info">
+            <div class="coach-name-row">
+              <div class="coach-name">彩虹仙子</div>
+              <span class="badge">Satir Coach</span>
+            </div>
+            <p class="coach-desc">
+              嗨，我是彩虹仙子，一位專為您設計的薩提爾模式溝通教練。無論您遇到親子、夫妻或代間溝通難題，我都能協助您將「指責」轉化為「我訊息」，建立更和諧的關係。
+            </p>
+          </div>
+        </div> 
+        
+        <div class="ref-image-box" style="margin-top: 15px;">
+            <span class="ref-caption">樂齡生活與幸福願景</span>
+            <img src="Happy.png" alt="歡樂中的長者們" class="ref-image" />
+        </div>
+        <div class="panel-section anti-fraud-block" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            
+            <h3 style="margin: 0 0 10px; font-size: 16px; color: var(--accent);">⚠️ 165 反詐騙警語 (載入中...)</h3>
+            <ul id="antiFraudNews" class="anti-fraud-list" style="padding: 0; list-style-type: none; margin: 0 0 15px;">
+                <li style="color: var(--text-soft); font-size: 13px;">請稍候...</li>
+            </ul>
+
+            <div class="ref-link-box">
+                <h3 style="margin: 0 0 8px; font-size: 16px; color: var(--text-main);">🔗 財務參考資訊</h3>
+                <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340073&kw=%e9%81%ba%e7%94%a3%e5%8f%8a%e8%b4%88%e8%88%87%e7%a8%85%e6%b3%95" target="_blank" class="btn-link">
+                    遺產及贈與稅法施行細則 (法務部連結)
+                </a>
+                <a href="https://165.npa.gov.tw/" target="_blank" class="btn-link" style="margin-top: 8px;">
+                    前往 165 官方網站 (更多警語)
+                </a>
+            </div>
+            
+        </div>
+        </section>
+
+      <section class="panel panel-middle">
+        <div class="panel-section" style="padding-bottom: 20px; border-bottom: 1px solid #e2e8f0;">
+          <div class="panel-header">
+            <div>
+              <h2>暖心對話練習室</h2>
+              <p id="chatStatus">AI 教練在線，請輸入需要轉化的情境。</p>
+            </div>
+            <div class="chat-actions">
+              <button id="fillSample" class="btn-secondary">範例輸入</button>
+              <button id="clearChat" class="btn-secondary">清除對話</button>
+            </div>
+          </div>
+          
+          <div id="chatWindow" class="chat-window">
+            <div class="chat-msg chat-msg-fairy">
+              <div class="chat-avatar">🧚‍♀️</div>
+              <div class="chat-bubble">
+                <div class="chat-name">彩虹仙子</div>
+                <div class="chat-text">歡迎回來！請告訴我您想練習的情境，我會引導您將「指責」轉化為「我訊息」喔！</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="請輸入您想練習的「指責」情境，例如：你怎麼老是把碗亂丟！" />
+            <button id="sendMsg" class="btn-primary">
+              <span class="btn-icon">💬</span> 產生回應
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-section" style="margin-top: 10px; padding-top: 15px; border-top: 1px dashed var(--primary); background: rgba(248, 250, 252, 0.96); border-radius: var(--radius-lg); padding: 15px;">
+            <h3 style="margin: 0 0 8px; font-size: 16px; color: var(--primary);">🤖 Two-Stage CoT 美食搜尋代理</h3>
+            <label for="foodPrompt" style="font-size: 13px; color: var(--text-soft); margin-bottom: 4px; display: block;">美食搜尋提示</label>
+            <input type="text" id="foodPrompt" placeholder="例：我想在台北市吃點暖胃的東西" value="我想在台北市吃點暖胃的東西" style="width: 100%; border-radius: 8px; padding: 6px 10px; border: 1px solid #ccc;">
+
+            <button class="btn-primary full" id="runFoodAgent" style="margin-top: 10px; background: linear-gradient(120deg, #38bdf8, #8b5cf6);">
+                執行 CoT 代理
+            </button>
+        </div>
+        
+        <section class="panel-section" id="foodAgentOutput" style="margin-top: 20px; padding-top: 15px;">
+          <div class="panel-header">
+            <div>
+              <h2>🤖 美食搜尋代理輸出</h2>
+              <p id="agentStatus">等待執行 CoT 代理...</p>
+            </div>
+            <span class="badge-soft" style="background: rgba(56, 189, 248, 0.12); color: #0284c7;">Two-Stage CoT 代理</span>
+          </div>
+          
+          <div style="margin-top: 10px;">
+            <h4 style="margin: 0 0 8px; color: var(--primary);">📍 第一階段：思考美食建議 (CoT)</h4>
+            <pre id="stageOneOutput" style="white-space: pre-wrap; font-size: 13px; color: var(--text-soft); margin: 0; padding: 12px; border-radius: 8px; background: #f1f5f9; min-height: 120px; border: 1px solid #e2e8f0;">點擊上方的「執行 CoT 代理」按鈕，這裡會顯示 AI 的思考過程。</pre>
+            
+            <h4 style="margin: 20px 0 8px; color: var(--green);">🎉 第二階段：最終貼文結果 (行動)</h4>
+            <pre id="stageTwoOutput" style="white-space: pre-wrap; font-size: 14px; font-weight: 500; color: var(--text-main); margin: 0; padding: 15px; border-radius: 8px; background: #dcfce7; min-height: 120px; border: 1px solid #16a34a;">最終的 Line 貼文會在這裡生成。</pre>
+          </div>
+        </section>
+
+      </section>
+
+      <section class="panel panel-right">
+        <div class="panel-section">
+          <div class="panel-header">
+            <div>
+              <h2>💸 複利雪球模擬器</h2>
+              </div>
+            <span class="badge-soft" style="background: var(--green-soft); color: var(--green);">複利試算</span>
+          </div>
+          
+          <div id="quoteWrapper" style="padding: 10px 14px; margin-bottom: 15px; border-radius: 12px; background: rgba(248, 250, 252, 0.9); border: 1px solid #e2e8f0;">
+             <p id="investmentQuote" style="margin: 0; font-size: 13px; color: var(--text-main); font-style: italic;">載入中...</p>
+          </div>
+          <div class="finance-grid">
+            <div class="input-group">
+              <label for="lumpSum">① 單筆投入本金 (萬元)</label>
+              <input type="range" id="lumpSum" min="0" max="1000" value="100" />
+              <div class="range-display" id="lumpSumDisplay">100 萬</div>
+            </div>
+
+            <div class="input-group">
+              <label for="monthlyAmount">② 每月投入金額 (千元)</label>
+              <input type="range" id="monthlyAmount" min="0" max="50" value="10" />
+              <div class="range-display" id="monthlyAmountDisplay">10 千元</div>
+            </div>
+
+            <div class="input-group">
+              <label for="annualRate">③ 預期年化報酬率 (%)</label>
+              <input type="range" id="annualRate" min="1" max="15" step="0.5" value="7" />
+              <div class="range-display" id="annualRateDisplay">7.0 %</div>
+            </div>
+
+            <div class="input-group">
+              <label for="years">④ 投資年限 (年)</label>
+              <input type="range" id="years" min="1" max="40" value="20" />
+              <div class="range-display" id="yearsDisplay">20 年</div>
+            </div>
+          </div>
+
+          <div class="finance-summary">
+            <div class="summary-cards">
+              <div class="summary-card">
+                <div class="summary-label">總投入本金</div>
+                <div class="summary-value" id="totalPrincipal">$0</div>
+              </div>
+              <div class="summary-card highlight">
+                <div class="summary-label">最終資產總值</div>
+                <div class="summary-value" id="finalAmount">$0</div>
+                <div class="summary-tag" id="growthMultiple"></div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">總獲利（複利效果）</div>
+                <div class="summary-value gain" id="totalGain">$0</div>
+              </div>
+            </div>
+
+            <div class="chart-wrapper">
+              <canvas id="snowballChart"></canvas>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-dot principal"></span> 投入本金
+              <span class="legend-dot total"></span> 總資產（含複利）
+            </div>
+
+            <div class="ref-image-box">
+              <span class="ref-caption">設計參考 · 靜態複利示意圖</span>
+              <img src="F.png" alt="複利模擬器設計參考" class="ref-image" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2025 Rainbow Fairy Lab · 期末專案 Demo · 樂齡心理 × 財務整合介面</span>
+      <span>此頁可擴充為 RAG + 真實金融商品服務，僅供展示參考。</span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
